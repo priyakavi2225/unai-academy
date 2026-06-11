@@ -1,5 +1,7 @@
 import React, { useState } from "react";
-import { GraduationCap, Facebook, Instagram, Linkedin, Youtube, Send, CheckCircle2 } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Youtube, Send, CheckCircle2 } from "lucide-react";
+
+import logoImg from "@/assets/logo.png";
 
 interface FooterProps {
   setCurrentPage: (page: string) => void;
@@ -33,17 +35,14 @@ export default function Footer({ setCurrentPage }: FooterProps) {
           <div className="md:col-span-1 space-y-4">
             <div
               id="footer-logo-brand"
-              className="flex items-center gap-2 cursor-pointer group"
+              className="flex flex-col items-start cursor-pointer group"
               onClick={() => handleNavClick("home")}
             >
-              <div className="bg-blue-600 text-white p-2 rounded-xl group-hover:scale-105 transition-transform duration-200">
-                <GraduationCap className="h-6 w-6" />
+              <div className="group-hover:scale-105 transition-transform duration-200 flex items-center justify-center">
+                <img src={logoImg} alt="Logo" className="h-9 w-auto object-contain" />
               </div>
-              <div>
-                <span className="font-heading font-bold text-xl text-white block">
-                  UNAI
-                </span>
-                <span className="text-[10px] tracking-widest font-mono font-bold text-gray-500 uppercase -mt-1 block">
+              <div className="flex flex-col text-left justify-center mt-1">
+                <span className="font-rovalen font-bold italic text-sm text-white uppercase leading-none tracking-[0.2em]">
                   Academy
                 </span>
               </div>

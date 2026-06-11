@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, ArrowRight, LogIn, GraduationCap } from "lucide-react";
+import { Menu, X, ArrowRight, LogIn, Home, GraduationCap, School, Info, Mail } from "lucide-react";
 
 interface HeaderProps {
   currentPage: string;
@@ -7,6 +7,8 @@ interface HeaderProps {
   onApplyNowClick: () => void;
   onLoginClick: () => void;
 }
+
+import logoImg from "@/assets/logo.png";
 
 export default function Header({
   currentPage,
@@ -30,11 +32,11 @@ export default function Header({
   }, []);
 
   const navItems = [
-    { id: "home", label: "Home" },
-    { id: "colleges", label: "Colleges" },
-    { id: "schools", label: "Schools" },
-    { id: "about", label: "About Us" },
-    { id: "contact", label: "Contact Us" },
+    { id: "home", label: "Home", icon: Home },
+    { id: "about", label: "About Us", icon: Info },
+    { id: "colleges", label: "Colleges", icon: GraduationCap },
+    { id: "schools", label: "Schools", icon: School },
+    { id: "contact", label: "Contact Us", icon: Mail },
   ];
 
   const handleNavClick = (pageId: string) => {
@@ -46,10 +48,10 @@ export default function Header({
   return (
     <header
       id="unai-nav-header"
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      className={`fixed left-1/2 -translate-x-1/2 z-40 transition-all duration-300 w-[95%] max-w-7xl border ${
         isScrolled
-          ? "bg-white shadow-md py-3 text-gray-800"
-          : "bg-transparent py-5 text-gray-800"
+          ? "top-3 bg-white/90 backdrop-blur-md shadow-lg border-gray-200/50 py-2.5 text-gray-800 rounded-2xl"
+          : "top-5 bg-white/60 backdrop-blur-md shadow-sm border-white/40 py-3.5 text-gray-800 rounded-2xl"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -58,44 +60,40 @@ export default function Header({
           {/* Logo Brand section */}
           <div
             id="unai-logo-brand"
-            className="flex items-center gap-2 cursor-pointer group"
+            className="flex flex-col items-center cursor-pointer group"
             onClick={() => handleNavClick("home")}
           >
-            <div className="bg-blue-600 text-white p-2 rounded-xl group-hover:scale-105 transition-transform duration-200 shadow-sm flex items-center justify-center">
-              <GraduationCap className="h-6 w-6" />
+            <div className="group-hover:scale-105 transition-transform duration-200 flex items-center justify-center">
+              <img src={logoImg} alt="Logo" className="h-9 w-auto object-contain" />
             </div>
-            <div>
-              <span className="font-heading font-bold text-xl tracking-tight text-blue-600 block">
-                UNAI
-              </span>
-              <span className="text-[10px] tracking-widest font-mono font-bold text-gray-500 uppercase -mt-1 block">
+            <div className="flex flex-col text-center justify-center mt-1">
+              <span className="font-rovalen font-bold italic text-[11px] tracking-[0.25em] text-blue-600 uppercase leading-none">
                 Academy
               </span>
             </div>
           </div>
 
           {/* Desktop Navigation Linkages */}
-          <nav id="desktop-nav-links" className="hidden md:flex items-center gap-8">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                id={`nav-link-${item.id}`}
-                onClick={() => handleNavClick(item.id)}
-                className={`font-medium text-sm tracking-wide transition-colors relative py-1 rounded-md cursor-pointer ${
-                  currentPage === item.id
-                    ? "text-blue-600"
-                    : "text-gray-600 hover:text-blue-500"
-                }`}
-              >
-                {item.label}
-                {currentPage === item.id && (
-                  <span
-                    id={`active-indicator-${item.id}`}
-                    className="absolute bottom-0 left-0 right-0 h-0.5 bg-blue-600 rounded-full"
-                  />
-                )}
-              </button>
-            ))}
+          <nav id="desktop-nav-links" className="hidden md:flex items-center gap-2 lg:gap-4">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = currentPage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  id={`nav-link-${item.id}`}
+                  onClick={() => handleNavClick(item.id)}
+                  className={`font-semibold text-xs tracking-wide transition-all relative py-1.5 px-3 rounded-xl cursor-pointer flex items-center gap-1.5 hover:bg-blue-50/50 ${
+                    isActive
+                      ? "text-blue-600 bg-blue-50/70"
+                      : "text-gray-600 hover:text-blue-600"
+                  }`}
+                >
+                  <Icon className={`h-4 w-4 transition-transform duration-200 ${isActive ? "scale-110" : "group-hover:scale-110"}`} />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
           </nav>
 
           {/* Desktop Action Buttons */}
@@ -103,7 +101,7 @@ export default function Header({
             <button
               id="header-btn-login"
               onClick={onLoginClick}
-              className="px-4 py-2 text-sm font-medium text-gray-700 hover:text-blue-600 flex items-center gap-1.5 transition-all cursor-pointer"
+              className="px-3.5 py-2 text-xs font-semibold text-gray-700 hover:text-blue-600 flex items-center gap-1.5 transition-all cursor-pointer rounded-xl hover:bg-gray-50"
             >
               <LogIn className="h-4 w-4" />
               Login
@@ -111,7 +109,7 @@ export default function Header({
             <button
               id="header-btn-apply"
               onClick={onApplyNowClick}
-              className="bg-blue-600 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-700 hover:shadow-md transition-all flex items-center gap-1.5 transform active:scale-95 cursor-pointer"
+              className="bg-blue-600 text-white px-4 py-2 rounded-xl text-xs font-semibold hover:bg-blue-700 hover:shadow-md transition-all flex items-center gap-1.5 transform active:scale-95 cursor-pointer shadow-sm"
             >
               Apply Now
               <ArrowRight className="h-4 w-4" />
@@ -123,7 +121,7 @@ export default function Header({
             <button
               id="mobile-hamburger-btn"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-gray-700 hover:text-blue-600 focus:outline-none p-1.5"
+              className="text-gray-700 hover:text-blue-600 focus:outline-none p-1.5 rounded-lg hover:bg-gray-50 transition-colors"
             >
               {isMobileMenuOpen ? (
                 <X className="h-6 w-6" />
@@ -140,34 +138,39 @@ export default function Header({
       {isMobileMenuOpen && (
         <div
           id="mobile-dropdown"
-          className="md:hidden absolute top-full left-0 right-0 bg-white border-t border-gray-100 shadow-xl py-6 px-4 animate-fadeIn"
+          className="md:hidden absolute top-[calc(100%+8px)] left-0 right-0 bg-white/95 backdrop-blur-md border border-gray-200/50 shadow-xl py-4 px-4 rounded-2xl animate-fadeIn w-[98%] mx-auto"
         >
-          <div className="flex flex-col gap-4">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                id={`mobile-nav-link-${item.id}`}
-                onClick={() => handleNavClick(item.id)}
-                className={`text-left py-2 px-3 font-semibold text-base rounded-lg transition-colors ${
-                  currentPage === item.id
-                    ? "bg-blue-50 text-blue-600"
-                    : "text-gray-700 hover:bg-gray-50"
-                }`}
-              >
-                {item.label}
-              </button>
-            ))}
+          <div className="flex flex-col gap-2">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = currentPage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  id={`mobile-nav-link-${item.id}`}
+                  onClick={() => handleNavClick(item.id)}
+                  className={`text-left py-2.5 px-4 font-semibold text-sm rounded-xl transition-colors flex items-center gap-2.5 ${
+                    isActive
+                      ? "bg-blue-50 text-blue-600"
+                      : "text-gray-700 hover:bg-gray-50"
+                  }`}
+                >
+                  <Icon className="h-4.5 w-4.5" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
             <hr className="border-gray-100 my-2" />
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-2">
               <button
                 id="mobile-btn-login"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
                   onLoginClick();
                 }}
-                className="w-full py-2.5 px-4 text-center rounded-lg border border-gray-200 text-gray-700 font-medium hover:bg-gray-50 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2.5 px-4 text-center rounded-xl border border-gray-200 text-gray-700 text-sm font-semibold hover:bg-gray-50 flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
-                <LogIn className="h-4 w-4" />
+                <LogIn className="h-4.5 w-4.5" />
                 Login to Portal
               </button>
               <button
@@ -176,10 +179,10 @@ export default function Header({
                   setIsMobileMenuOpen(false);
                   onApplyNowClick();
                 }}
-                className="w-full py-2.5 px-4 text-center rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-2.5 px-4 text-center rounded-xl bg-blue-600 text-white text-sm font-semibold hover:bg-blue-700 shadow-sm flex items-center justify-center gap-2 cursor-pointer transition-all transform active:scale-98"
               >
                 Apply Now
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4.5 w-4.5" />
               </button>
             </div>
           </div>

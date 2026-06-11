@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import { COLLEGES, SCHOOLS, TESTIMONIALS, GALLERY_ITEMS, WHY_CHOOSE_US, STATS } from "../data";
 import { College, School } from "../types";
+import ColorBends from "./ColorBends";
+import Iridescence from "./Iridescence";
 
 interface HomeViewProps {
   setCurrentPage: (page: string) => void;
@@ -32,7 +34,7 @@ export default function HomeView({
   const [activeTestimonial, setActiveTestimonial] = useState(0);
 
   // Gallery filter state
-  const [galleryFilter, setGalleryFilter] = useState<"All" | "College" | "School" | "Library" | "Lab" | "Events">("All");
+  const [galleryFilter, setGalleryFilter] = useState<"All" | "College" | "School" | "Library" | "Lab">("All");
 
   // Statistics state (animated counters)
   const [counterValues, setCounterValues] = useState<number[]>([0, 0, 0, 0]);
@@ -88,50 +90,42 @@ export default function HomeView({
   return (
     <div id="home-view" className="space-y-4">
       
-      {/* 1. HERO SECTION WITH SUSPENDED VECTOR ICONS */}
+      {/* 1. HERO SECTION - CLEAN AND SPACIOUS DISPLAY */}
       <section
         id="hero-banner"
-        className="relative pt-32 pb-24 md:pt-40 md:pb-36 bg-linear-to-b from-blue-50 via-white to-white overflow-hidden"
+        className="relative pt-44 pb-36 md:pt-56 md:pb-48 overflow-hidden bg-white"
       >
-        {/* Floating Abstract Backdrop Gradients & SVGs */}
-        <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-20 right-[-10%] w-[500px] h-[500px] rounded-full bg-blue-100/40 blur-3xl" />
-          <div className="absolute bottom-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-blue-50/70 blur-3xl" />
-          
-          {/* Floating Educational Icons inside Hero */}
-          <div className="absolute top-[25%] left-[8%] animate-pulse duration-[4000ms] text-blue-600/25">
-            <GraduationCap className="h-10 w-10 transform -rotate-12" />
-          </div>
-          <div className="absolute top-[18%] right-[12%] animate-bounce duration-[6000ms] text-blue-600/15">
-            <Book className="h-12 w-12 transform rotate-12" />
-          </div>
-          <div className="absolute bottom-[20%] left-[15%] animate-pulse duration-[5000ms] text-blue-600/20">
-            <Laptop className="h-9 w-9 transform -rotate-6" />
-          </div>
-          <div className="absolute bottom-[35%] right-[8%] animate-bounce duration-[8000ms] text-blue-600/20">
-            <Award className="h-11 w-11 transform rotate-45" />
-          </div>
+        {/* Iridescence Backdrop - UNAI Blue & White Theme */}
+        <div className="absolute inset-0 z-0 overflow-hidden">
+          <Iridescence
+            color={[0.11, 0.3, 0.85]} // UNAI blue base color
+            mouseReact={true}
+            amplitude={0.15}
+            speed={0.5}
+            className="w-full h-full"
+          />
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+          <div className="flex flex-col items-center justify-center space-y-10">
             
             {/* Descriptive Content side */}
-            <div className="lg:col-span-7 space-y-6 text-left">
+            <div className="space-y-8 flex flex-col items-center text-center">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-semibold uppercase tracking-wider font-mono">
                 <span className="h-2 w-2 rounded-full bg-blue-600 animate-ping" />
                 Admission Window Open • Session 2026-27
               </div>
               
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold font-heading text-gray-900 tracking-tight leading-none">
-                Welcome to <span className="text-blue-600">UNAI Academy.</span>
+              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black font-heading bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent tracking-[0.15em] sm:tracking-[0.2em] leading-none max-w-4xl uppercase pb-2">
+                UNAI
+                <span className="block mt-2 sm:mt-4">ACADEMY</span>
               </h1>
               
-              <p className="text-lg md:text-xl text-gray-600 font-light leading-relaxed max-w-2xl">
+              <p className="text-lg md:text-xl text-gray-600 font-light leading-relaxed max-w-2xl mt-2">
                 Connecting schools and colleges through a unified ecosystem of academic excellence, interactive smart curriculums, and career pathways. Empowering education, inspiring futures.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 pt-2">
+              <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center w-full sm:w-auto">
                 <button
                   id="hero-explore-colleges"
                   onClick={() => {
@@ -156,7 +150,7 @@ export default function HomeView({
               </div>
 
               {/* Minimal Trust Indicator badges */}
-              <div className="pt-6 border-t border-gray-100 flex flex-wrap gap-6 text-xs text-gray-500 font-mono font-medium">
+              <div className="pt-8 border-t border-gray-100 flex flex-wrap justify-center gap-6 text-xs text-gray-500 font-mono font-medium w-full">
                 <span className="flex items-center gap-1.5">
                   ✓ Global Synergy
                 </span>
@@ -166,44 +160,6 @@ export default function HomeView({
                 <span className="flex items-center gap-1.5">
                   ✓ Verified Placements
                 </span>
-              </div>
-            </div>
-
-            {/* Premium Dual Campus Image Stack side */}
-            <div className="lg:col-span-5 relative">
-              <div className="relative mx-auto max-w-md lg:max-w-none">
-                
-                {/* Main cover collage */}
-                <div className="relative z-10 w-4/5 rounded-2xl overflow-hidden shadow-2xl border-4 border-white aspect-4/3">
-                  <img
-                    src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop"
-                    alt="UNAI students celebrating"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* Overlap offset secondary image */}
-                <div className="absolute bottom-[-15%] right-0 w-3/5 rounded-2xl overflow-hidden shadow-2xl border-4 border-white aspect-square z-20">
-                  <img
-                    src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=800&auto=format&fit=crop"
-                    alt="Active Smart classroom"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* Accent floating stats bubble */}
-                <div className="absolute top-[-10%] right-[-5%] bg-white/90 backdrop-blur-md px-5 py-4 rounded-2xl shadow-xl border border-blue-50 z-20 flex items-center gap-3 animate-bounce duration-[5000ms]">
-                  <div className="h-10 w-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
-                    <Star className="h-5 w-5 fill-emerald-600" />
-                  </div>
-                  <div>
-                    <span className="text-xs text-gray-400 block font-bold uppercase tracking-wider font-mono">Accreditation</span>
-                    <span className="font-heading font-bold text-gray-800 text-sm">A-Grade National Alliance</span>
-                  </div>
-                </div>
-
               </div>
             </div>
 
@@ -550,7 +506,7 @@ export default function HomeView({
 
           {/* Gallery filtering hooks */}
           <div className="flex flex-wrap justify-center gap-2 border-b border-gray-100 pb-6 max-w-xl mx-auto">
-            {(["All", "College", "School", "Library", "Lab", "Events"] as const).map((cat) => (
+            {(["All", "College", "School", "Library", "Lab"] as const).map((cat) => (
               <button
                 key={cat}
                 id={`btn-gallery-filter-${cat}`}
